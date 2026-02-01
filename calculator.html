@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and viewport settings -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Page title -->
+  <title>Basic Calculator</title>
+  
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+  <!-- Main calculator container -->
+  <main>
+    <div id="calculator" role="application" aria-label="Calculator">
+      <!-- Display screen showing current input/result -->
+      <input 
+        type="text" 
+        id="display" 
+        readonly 
+        aria-label="Calculator display"
+        placeholder="0"
+      >
+      
+      <!-- Memory display panel -->
+      <div id="memory-display" class="memory-panel">
+        Memory: <span id="memory-value">0</span>
+      </div>
+
+      <!-- Button grid container -->
+      <div class="button-container" role="group">
+        <!-- Row 1: Control buttons -->
+        <button class="button button-clear" aria-label="Clear">C</button>
+        <button class="button button-delete" aria-label="Delete last digit">←</button>
+        <button class="button button-advanced" aria-label="Square root">√</button>
+        <button class="button button-operator" aria-label="Divide">/</button>
+        
+        <!-- Row 2: Memory functions and advanced ops -->
+        <button class="button button-memory" aria-label="Memory Add">M+</button>
+        <button class="button button-memory" aria-label="Memory Subtract">M-</button>
+        <button class="button button-advanced" aria-label="Percentage">%</button>
+        <button class="button button-operator" aria-label="Multiply">*</button>
+        
+        <!-- Row 3: Numbers 7, 8, 9 and subtract -->
+        <button class="button button-number">7</button>
+        <button class="button button-number">8</button>
+        <button class="button button-number">9</button>
+        <button class="button button-operator" aria-label="Subtract">-</button>
+        
+        <!-- Row 4: Numbers 4, 5, 6 and add -->
+        <button class="button button-number">4</button>
+        <button class="button button-number">5</button>
+        <button class="button button-number">6</button>
+        <button class="button button-operator" aria-label="Add">+</button>
+        
+        <!-- Row 5: Numbers 1, 2, 3 and decimal -->
+        <button class="button button-number">1</button>
+        <button class="button button-number">2</button>
+        <button class="button button-number">3</button>
+        <button class="button button-advanced" aria-label="Decimal point">.</button>
+        
+        <!-- Row 6: Number 0, memory recall and memory clear -->
+        <button class="button button-number button-zero">0</button>
+        <button class="button button-memory" aria-label="Memory Recall">MR</button>
+        <button class="button button-memory" aria-label="Memory Clear">MC</button>
+        
+        <!-- Row 7: Equals button spanning full width -->
+        <button class="button button-equals button-equals-full" aria-label="Calculate">=</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Link to external JavaScript file -->
+  <script src="calculator.js"></script>
+</body>
+</html>

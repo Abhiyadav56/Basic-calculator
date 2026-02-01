@@ -1,0 +1,305 @@
+/**
+ * Calculator Stylesheet
+ * Provides styling for the basic calculator application
+ */
+
+/* ============================================================================
+   GENERAL STYLES
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ============================================================================
+   CALCULATOR CONTAINER
+   ============================================================================ */
+
+#calculator {
+  /* Layout and sizing */
+  width: 320px;
+  padding: 20px;
+  
+  /* Styling */
+  background-color: #2d3436;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  
+  /* Border */
+  border: 2px solid #636e72;
+}
+
+/* ============================================================================
+   MEMORY PANEL
+   ============================================================================ */
+
+.memory-panel {
+  /* Layout and sizing */
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  
+  /* Typography */
+  font-size: 14px;
+  font-weight: 600;
+  color: #00b894;
+  text-align: center;
+  
+  /* Styling */
+  background-color: #1e1e2e;
+  border: 1px solid #636e72;
+  border-radius: 6px;
+}
+
+#memory-value {
+  /* Typography */
+  font-size: 16px;
+  font-weight: bold;
+  color: #00d2d3;
+  
+  /* Display as inline element */
+  display: inline-block;
+  min-width: 30px;
+}
+
+/* ============================================================================
+   DISPLAY SCREEN
+   ============================================================================ */
+
+#display {
+  /* Layout */
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  
+  /* Typography */
+  font-size: 32px;
+  font-weight: bold;
+  text-align: right;
+  color: #000;
+  
+  /* Styling */
+  background-color: #00b894;
+  border: 2px solid #00a67e;
+  border-radius: 8px;
+  
+  /* Functionality */
+  cursor: default;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Focus state for accessibility */
+#display:focus {
+  outline: 2px solid #74b9ff;
+}
+
+/* ============================================================================
+   BUTTON GRID CONTAINER
+   ============================================================================ */
+
+.button-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+/* ============================================================================
+   BUTTON STYLES
+   ============================================================================ */
+
+.button {
+  /* Layout */
+  padding: 10px;
+  min-height: 48px;
+  
+  /* Typography */
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  
+  /* Styling */
+  background-color: #636e72;
+  border: 1px solid #2d3436;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  
+  /* Remove default button styling */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hover state for better UX */
+.button:hover {
+  background-color: #74b9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Active state for immediate visual feedback */
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================================
+   BUTTON VARIANTS
+   ============================================================================ */
+
+/* Number buttons */
+.button-number {
+  background-color: #636e72;
+}
+
+.button-number:hover {
+  background-color: #74b9ff;
+}
+
+/* Operator buttons */
+.button-operator {
+  background-color: #0984e3;
+}
+
+.button-operator:hover {
+  background-color: #6c5ce7;
+}
+
+/* Clear button */
+.button-clear {
+  background-color: #d63031;
+}
+
+.button-clear:hover {
+  background-color: #ff7675;
+}
+
+/* Delete button */
+.button-delete {
+  background-color: #e17055;
+}
+
+.button-delete:hover {
+  background-color: #fdcb6e;
+}
+
+/* Equals button */
+.button-equals {
+  background-color: #00b894;
+}
+
+.button-equals:hover {
+  background-color: #55efc4;
+}
+
+/* Equals button spanning full width */
+.button-equals-full {
+  grid-column: 1 / -1;
+  min-height: 60px;
+  font-size: 24px;
+  width: 100%;
+}
+
+/* Advanced operation buttons */
+.button-advanced {
+  background-color: #6c5ce7;
+}
+
+.button-advanced:hover {
+  background-color: #a29bfe;
+}
+
+/* Memory buttons */
+.button-memory {
+  background-color: #fd79a8;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.button-memory:hover {
+  background-color: #ffb3d9;
+}
+
+/* Zero button spans two columns for better ergonomics */
+.button-zero {
+  grid-column: span 2;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+/* Tablet and smaller screens */
+@media (max-width: 600px) {
+  #calculator {
+    width: 280px;
+    padding: 15px;
+  }
+  
+  #display {
+    font-size: 28px;
+    padding: 12px;
+    margin-bottom: 15px;
+  }
+  
+  .button {
+    padding: 12px;
+    font-size: 16px;
+  }
+  
+  .button-container {
+    gap: 8px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 400px) {
+  body {
+    padding: 10px;
+  }
+  
+  #calculator {
+    width: 100%;
+    max-width: 250px;
+    padding: 10px;
+  }
+  
+  .button-container {
+    gap: 6px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  
+  .memory-panel {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
